@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assister</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="./popup.js" defer></script>
+
+    <link rel="icon" type="image/png" href="../icon.png" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+
+  <body>
+    <main>
+      <header class="hero">
+        <img src="../icon.png" alt="Assister logo" />
+        <div class="hero-content">
+          <h1>Assister</h1>
+          <p id="version" class="version-text"></p>
+        </div>
+      </header>
+
+      <details class="advanced-panel" id="advanced-panel">
+        <summary>
+          <span>Advanced</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </summary>
+        <div class="settings form-content" id="settings">
+          <div class="line center">
+            <label for="apiKey" class="textLabel">Api Key<span class="required">*</span>:</label>
+            <input id="apiKey" type="text" />
+          </div>
+          <div class="line center">
+            <label for="model" class="textLabel">Model<span class="required">*</span>:</label>
+            <input type="text" id="model" list="models" />
+            <datalist id="models"></datalist>
+            <i id="check-model" title="Test" style="cursor: pointer" class="fa-solid fa-play"></i>
+          </div>
+        </div>
+      </details>
+
+      <div class="line center mt">
+        <a id="switch-settings" href="#">Advanced settings</a>
+      </div>
+
+      <div class="settings form-content advanced-group" id="advanced-settings" style="display: none">
+        <div class="line center">
+          <label for="code" class="textLabel">Code:</label>
+          <input id="code" type="text" />
+        </div>
+        <div class="line center">
+          <label for="baseURL" class="textLabel">Base URL:</label>
+          <input id="baseURL" type="text" />
+        </div>
+        <div class="line center">
+          <label for="maxTokens" class="textLabel">Max Tokens:</label>
+          <input id="maxTokens" type="number" />
+        </div>
+      </div>
+
+      <div class="line center-y mt mode-label">
+        <i class="fa-solid fa-robot"></i>
+        <p>Mode:</p>
+      </div>
+      <div class="line">
+        <ul id="mode" class="line center">
+          <li><button value="autocomplete">autocomplete</button></li>
+          <li>
+            <button value="clipboard" class="not-selected">clipboard</button>
+          </li>
+          <li>
+            <button value="question-to-answer" class="not-selected">Analyze</button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="line center-y mt options-heading">
+        <i class="fa-solid fa-gear"></i>
+        <p>Options</p>
+      </div>
+      <div class="options-grid">
+        <div class="options-card">
+          <p class="options-label">UI</p>
+          <div class="option-list">
+            <div class="line option-line">
+              <input id="typing" type="checkbox" />
+              <label for="typing">Typing effect</label>
+            </div>
+            <div class="line option-line">
+              <input id="mouseover" type="checkbox" />
+              <label for="mouseover">Mouseover effect</label>
+            </div>
+            <div class="line option-line">
+              <input id="cursor" type="checkbox" checked />
+              <label for="cursor">Cursor indication</label>
+            </div>
+            <div class="line option-line">
+              <input id="title" type="checkbox" checked />
+              <label for="title">Title indication</label>
+            </div>
+            <div class="line option-line">
+              <input id="logs" type="checkbox" />
+              <label for="logs">Console logs</label>
+            </div>
+          </div>
+        </div>
+        <div class="options-card">
+          <p class="options-label">Behavior</p>
+          <div class="option-list">
+            <div class="line option-line">
+              <input id="history" type="checkbox" />
+              <label for="history">Save history</label>
+            </div>
+            <div class="line option-line">
+              <input id="infinite" type="checkbox" />
+              <label for="infinite">Infinite try</label>
+            </div>
+            <div class="line option-line">
+              <input id="timeout" type="checkbox" checked />
+              <label for="timeout">Request timeout</label>
+            </div>
+            <div class="line option-line" id="includeImages-line" style="display: none">
+              <input id="includeImages" type="checkbox" />
+              <label for="includeImages">Include images</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p id="message">{Message}</p>
+      <div class="line center">
+        <button class="save">Apply</button>
+      </div>
+      <p class="micro-text">AI-powered assistant for quick analysis</p>
+      <div class="line center gaped">
+        <a
+          class="donate"
+          href="https://www.buymeacoffee.com/yoannchbpro"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Donate
+        </a>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "lolmoodle",
+  "version": "1.0.1",
+  "description": "sgling",
+  "permissions": ["storage", "scripting", "activeTab", "webNavigation"],
+  "host_permissions": ["*://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_icon": "icon.png",
+    "default_popup": "./popup/index.html"
+  },
+
+  "icons": {
+    "16": "icon.png",
+    "32": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
